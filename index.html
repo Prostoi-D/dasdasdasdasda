@@ -1,0 +1,195 @@
+<html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8">
+  <title>Flexbox</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 20px;
+    }
+
+    h1 {
+      text-align: center;
+    }
+
+    h2 {
+      color: #0056b3;
+      margin-top: 40px;
+    }
+
+    .container {
+      display: flex;
+      border: 2px solid #aaa;
+      padding: 10px;
+      margin-bottom: 20px;
+      min-height: 100px;
+    }
+
+    .box {
+      background-color: lightcoral;
+      color: white;
+      padding: 15px;
+      margin: 5px;
+      text-align: center;
+      flex: 0 0 60px;
+      border-radius: 8px;
+    }
+
+    .wrap {
+      width: 300px;
+      height: auto;
+      border: 2px solid #aaa;
+      padding: 10px;
+      margin-bottom: 20px;
+    }
+
+    .wrap .box {
+      width: 80px;
+      height: 50px;
+    }
+
+    .tall .box:nth-child(2) {
+      height: 90px;
+      background-color: lightseagreen;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Flexbox — Przykłady właściwości</h1>
+
+
+  <h2> flex-direction</h2>
+
+  <p><b>row (domyślny)</b></p>
+  <div class="container" style="flex-direction: row;">
+    <div class="box">1</div><div class="box">2</div><div class="box">3</div>
+  </div>
+
+  <p><b>row-reverse</b></p>
+  <div class="container" style="flex-direction: row-reverse;">
+    <div class="box">1</div><div class="box">2</div><div class="box">3</div>
+  </div>
+
+  <p><b>column</b></p>
+  <div class="container" style="flex-direction: column;">
+    <div class="box">1</div><div class="box">2</div><div class="box">3</div>
+  </div>
+
+  <p><b>column-reverse</b></p>
+  <div class="container" style="flex-direction: column-reverse;">
+    <div class="box">1</div><div class="box">2</div><div class="box">3</div>
+  </div>
+
+
+  <h2> flex-wrap</h2>
+
+  <p><b>nowrap (domyślny)</b></p>
+  <div class="container wrap" style="flex-wrap: nowrap;">
+    <div class="box">1</div><div class="box">2</div><div class="box">3</div><div class="box">4</div><div class="box">5</div>
+  </div>
+
+  <p><b>wrap</b></p>
+  <div class="container wrap" style="flex-wrap: wrap;">
+    <div class="box">1</div><div class="box">2</div><div class="box">3</div><div class="box">4</div><div class="box">5</div>
+  </div>
+
+  <p><b>wrap-reverse</b></p>
+  <div class="container wrap" style="flex-wrap: wrap-reverse;">
+    <div class="box">1</div><div class="box">2</div><div class="box">3</div><div class="box">4</div><div class="box">5</div>
+  </div>
+
+
+  <h2> justify-content</h2>
+
+  <p><b>flex-start (domyślny)</b></p>
+  <div class="container" style="justify-content: flex-start;">
+    <div class="box">1</div><div class="box">2</div><div class="box">3</div>
+  </div>
+
+  <p><b>center</b></p>
+  <div class="container" style="justify-content: center;">
+    <div class="box">1</div><div class="box">2</div><div class="box">3</div>
+  </div>
+
+  <p><b>flex-end</b></p>
+  <div class="container" style="justify-content: flex-end;">
+    <div class="box">1</div><div class="box">2</div><div class="box">3</div>
+  </div>
+
+  <p><b>space-between</b></p>
+  <div class="container" style="justify-content: space-between;">
+    <div class="box">1</div><div class="box">2</div><div class="box">3</div>
+  </div>
+
+  <p><b>space-around</b></p>
+  <div class="container" style="justify-content: space-around;">
+    <div class="box">1</div><div class="box">2</div><div class="box">3</div>
+  </div>
+
+  <p><b>space-evenly</b></p>
+  <div class="container" style="justify-content: space-evenly;">
+    <div class="box">1</div><div class="box">2</div><div class="box">3</div>
+  </div>
+
+
+  <h2>align-items</h2>
+
+  <p><b>stretch (domyślny)</b></p>
+  <div class="container tall" style="align-items: stretch; height: 120px;">
+    <div class="box">1</div><div class="box">2</div><div class="box">3</div>
+  </div>
+
+  <p><b>flex-start</b></p>
+  <div class="container tall" style="align-items: flex-start; height: 120px;">
+    <div class="box">1</div><div class="box">2</div><div class="box">3</div>
+  </div>
+
+  <p><b>center</b></p>
+  <div class="container tall" style="align-items: center; height: 120px;">
+    <div class="box">1</div><div class="box">2</div><div class="box">3</div>
+  </div>
+
+  <p><b>flex-end</b></p>
+  <div class="container tall" style="align-items: flex-end; height: 120px;">
+    <div class="box">1</div><div class="box">2</div><div class="box">3</div>
+  </div>
+
+  <p><b>baseline</b></p>
+  <div class="container tall" style="align-items: baseline; height: 120px;">
+    <div class="box" style="font-size: 12px;">1</div>
+    <div class="box" style="font-size: 24px;">2</div>
+    <div class="box" style="font-size: 16px;">3</div>
+  </div>
+
+
+  <h2>align-content (działa przy wrap)</h2>
+
+  <p><b>stretch (domyślny)</b></p>
+  <div class="container wrap" style="flex-wrap: wrap; align-content: stretch; height: 200px;">
+    <div class="box">1</div><div class="box">2</div><div class="box">3</div><div class="box">4</div><div class="box">5</div><div class="box">6</div>
+  </div>
+
+  <p><b>center</b></p>
+  <div class="container wrap" style="flex-wrap: wrap; align-content: center; height: 200px;">
+    <div class="box">1</div><div class="box">2</div><div class="box">3</div><div class="box">4</div><div class="box">5</div><div class="box">6</div>
+  </div>
+
+  <p><b>space-between</b></p>
+  <div class="container wrap" style="flex-wrap: wrap; align-content: space-between; height: 200px;">
+    <div class="box">1</div><div class="box">2</div><div class="box">3</div><div class="box">4</div><div class="box">5</div><div class="box">6</div>
+  </div>
+
+  <p><b>space-around</b></p>
+  <div class="container wrap" style="flex-wrap: wrap; align-content: space-around; height: 200px;">
+    <div class="box">1</div><div class="box">2</div><div class="box">3</div><div class="box">4</div><div class="box">5</div><div class="box">6</div>
+  </div>
+
+  <p><b>flex-end</b></p>
+  <div class="container wrap" style="flex-wrap: wrap; align-content: flex-end; height: 200px;">
+    <div class="box">1</div><div class="box">2</div><div class="box">3</div><div class="box">4</div><div class="box">5</div><div class="box">6</div>
+  </div>
+
+</body>
+</html>
